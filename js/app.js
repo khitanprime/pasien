@@ -124,13 +124,13 @@
     return c;
   }
   async function dokumen(kode) { // tautan dokumen dari klinik: #/d/KODE (booking confirmation, invoice, bukti bayar)
-    view('dok'); const m = $('dokMsg'), box = $('dokBox'), dl = $('dokDl'); dl.hidden = true; m.textContent = 'Memuat dokumen…'; box.textContent = '';
+    view('dok'); document.title = 'Dokumen Khitan Prime'; const m = $('dokMsg'), box = $('dokBox'), dl = $('dokDl'); dl.hidden = true; m.textContent = 'Memuat dokumen…'; box.textContent = '';
     try {
       const r = await api('dokPublik', { k: kode }); if (!r.success) { m.textContent = r.message || 'Dokumen tidak ditemukan.'; return; }
       $('dokJudul').textContent = r.data.judul + (r.data.klinik ? ' — ' + r.data.klinik : ''); m.textContent = '';
       try { await PDFV.show(box, r.data.pdf); } catch (e) { m.textContent = 'Pratinjau tidak dapat ditampilkan di perangkat ini. Silakan unduh dokumennya.'; }
       dl.hidden = false; dl.onclick = () => PDFV.save(r.data.pdf, r.data.nama);
-    } catch (e) { m.textContent = 'Koneksi bermasalah. Coba lagi.'; }
+    } catch (e) { m.textContent = (e && e.code === 'CFG') ? e.message : 'Koneksi bermasalah. Coba lagi.'; }
   }
   async function verifikasi(kode) {
     view('verif'); const m = $('verifMsg'), box = $('verifBox');
