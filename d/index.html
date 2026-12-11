@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#00C2CB">
+<title>Dokumen Khitan Prime</title>
+<meta property="og:title" content="Dokumen Khitan Prime">
+<meta property="og:site_name" content="Khitan Prime">
+<meta property="og:description" content="Dokumen dari klinik Khitan Prime.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/icon-48.png">
+<style>body{margin:0;font:16px system-ui,sans-serif;color:#425466;display:grid;place-items:center;min-height:100vh;background:#f6fbfc}</style>
+</head>
+<body>
+<p id="m">Membuka dokumen…</p>
+<noscript><p>Aktifkan JavaScript untuk membuka dokumen.</p></noscript>
+<script>
+// Halaman pengantar: judul pratinjau tautan WhatsApp/Telegram untuk dokumen (bukan "Konsultasi").
+// Mesin pratinjau tidak membaca bagian # dari alamat, jadi judul ini tetap "Dokumen Khitan Prime".
+(function () {
+  function go() {
+    var k = (location.hash || '').replace(/^#\/?/, '');
+    if (/^[A-Za-z0-9-]{6,24}$/.test(k)) location.replace('../#/d/' + k);
+    else document.getElementById('m').textContent = 'Tautan dokumen tidak lengkap. Mintalah tautan baru dari klinik.';
+  }
+  window.addEventListener('hashchange', go); go();
+})();
+</script>
+</body>
+</html>

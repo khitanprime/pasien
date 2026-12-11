@@ -2,7 +2,7 @@
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('push', e => {
-  e.waitUntil(self.registration.showNotification('Khitan Prime', { body: 'Ada balasan dari Khitan Prime', icon: 'assets/logo.jpg', badge: 'assets/logo.jpg', tag: 'balasan', renotify: true }));
+  e.waitUntil(self.registration.showNotification('Khitan Prime', { body: 'Ada balasan dari Khitan Prime', icon: 'assets/icon-512.png', badge: 'assets/icon-48.png', tag: 'balasan', renotify: true }));
 });
 self.addEventListener('notificationclick', e => {
   e.notification.close();
