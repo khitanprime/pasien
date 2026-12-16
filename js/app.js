@@ -83,7 +83,7 @@
     const b = document.createElement('div'); b.className = 'm them rxm'; b.dataset.rid = m.resep; const w = document.createElement('span'); w.className = 'ph'; w.textContent = 'Memuat resep…'; b.appendChild(w); loadResep(m.resep, b); return b;
   }
   async function loadResep(rid, box) {
-    const gen = S.gen; try { const r = await api('konsulResep', { rid: rid }, S.token); if (gen !== S.gen) return; box.textContent = ''; if (!r.success) throw 0; box.appendChild(resepCard(r.data, true, true)); } catch (e) { box.textContent = 'Resep tidak dapat dimuat.'; }
+    const gen = S.gen; try { const r = await api('konsulResep', { rid: rid }, S.token); if (gen !== S.gen) return; box.textContent = ''; if (!r.success) throw 0; if (r.data && r.data.status === 'Dibatalkan') { box.remove(); return; } box.appendChild(resepCard(r.data, true, true)); } catch (e) { box.textContent = 'Resep tidak dapat dimuat.'; }
   }
   function refreshResep(rid) { document.querySelectorAll('.rxm[data-rid="' + rid + '"]').forEach(b => loadResep(rid, b)); }
   const BLN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];

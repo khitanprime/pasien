@@ -55,3 +55,15 @@ button.dok{background:none;border:0;padding:0;font:inherit;color:#1E40AF;text-de
 .wide{max-width:780px}.dok-box{background:#CBD5E1;border-radius:10px;padding:6px;margin:10px 0}.dok-box:empty{display:none}.dok-box .pdfp{display:block;width:100%;height:auto;margin:0 0 8px;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.25)}
 
 .notif{padding:8px 12px;background:#E6FAFB;border-bottom:1px solid #BFEFF2;display:flex;flex-direction:column;gap:4px;align-items:flex-start}.notif[hidden]{display:none}.notif button{border:0;border-radius:99px;background:#00A3AB;color:#fff;font:600 13px/1 inherit;padding:9px 14px;cursor:pointer;min-height:36px}.notif small{color:#4B5563;font-size:12px;line-height:1.4}
+
+/* Panduan perawatan luka */
+.chat header .gp{padding:0 10px;font-size:13px;white-space:nowrap}
+.kpanduan{margin:10px 12px 0;padding:12px;border-radius:14px;background:var(--card);border:1px solid #BFEFF2;box-shadow:0 2px 8px rgba(0,0,0,.06);display:flex;gap:10px;align-items:flex-start}.kpanduan[hidden]{display:none}
+.kp-ic{font-size:26px;line-height:1}.kp-tx{flex:1;min-width:0}.kp-tx b{display:block;color:var(--ink);font-size:14px}.kp-tx small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.kp-tx button{margin-top:8px;border:0;border-radius:99px;background:#00A3AB;color:#fff;font:600 13px/1 inherit;padding:9px 14px;cursor:pointer}
+.kp-x{border:0;background:none;color:var(--mute);font-size:18px;line-height:1;padding:2px 4px;cursor:pointer}
+.pandu{position:fixed;inset:0;z-index:90;background:#0B1220;display:flex;flex-direction:column}.pandu[hidden]{display:none}
+.pd-top{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));color:#fff}.pd-top b{flex:1;min-width:0}
+.pd-b{border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;padding:9px 12px;font:600 13px/1.2 inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pd-body{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}.pd-body img{width:100%;max-width:760px;display:block;margin:0 auto}
+.pd-foot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));text-align:center}.pd-foot small{display:block;color:#93A3BC;font-size:11.5px}
