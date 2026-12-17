@@ -67,3 +67,12 @@ button.dok{background:none;border:0;padding:0;font:inherit;color:#1E40AF;text-de
 .pd-b{border:0;border-radius:8px;background:rgba(255,255,255,.18);color:#fff;padding:9px 12px;font:600 13px/1.2 inherit;text-decoration:none;cursor:pointer;white-space:nowrap}
 .pd-body{flex:1;overflow:auto;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}.pd-body img{width:100%;max-width:760px;display:block;margin:0 auto}
 .pd-foot{padding:10px 12px calc(12px + env(safe-area-inset-bottom));text-align:center}.pd-foot small{display:block;color:#93A3BC;font-size:11.5px}
+
+/* Lonceng status notifikasi */
+.chat header .bell{position:relative;width:40px;min-width:40px;padding:0;font-size:18px;line-height:1}
+.chat header .bell::after{content:"";position:absolute;right:6px;top:6px;width:10px;height:10px;border-radius:50%;border:2px solid #0E7490;background:#94A3B8}
+.chat header .bell[data-st="on"]::after{background:#22C55E}.chat header .bell[data-st="off"]::after{background:#F59E0B}.chat header .bell[data-st="no"]{opacity:.7}.chat header .bell[data-st="no"]::after{background:#EF4444}.chat header .bell[data-st="cek"]{opacity:.6}
+.chat header{gap:6px}.chat header .bell{width:36px;min-width:36px}.chat header .gp{padding:0 8px;font-size:12px}.chat header .ghost{padding-left:8px;padding-right:8px}.chat header .bell{padding:0}
+.chat header b{font-size:15px}
+@media(max-width:420px){.chat header .gp .lb{display:none}.chat header .gp{width:36px;min-width:36px;padding:0;font-size:16px}}
+.chat header small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

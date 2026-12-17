@@ -218,16 +218,20 @@
   const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const standalone = () => (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
   const pushDidukung = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+  const BELL = { on: 'Notifikasi aktif', off: 'Notifikasi belum aktif', no: 'Notifikasi tidak tersedia', cek: 'Memeriksa notifikasi…' };
+  function setBell(st, tip) { NP.st = st; NP.tip = tip || ''; const b = $('bBell'); b.dataset.st = st; b.setAttribute('aria-label', BELL[st]); b.title = BELL[st]; }
+  function bellInfo(txt) { const box = $('notif'), btn = $('bNotif'), tip = $('notifTip'); btn.hidden = true; tip.textContent = txt; box.hidden = false; clearTimeout(NP.tm); NP.tm = setTimeout(() => { if (NP.st !== 'off') box.hidden = true; }, 7000); }
+  $('bBell').addEventListener('click', () => { if (NP.st === 'off') { $('bNotif').hidden = false; $('bNotif').click(); } else bellInfo(NP.tip || BELL[NP.st]); });
   async function notifInit() {
-    const box = $('notif'), btn = $('bNotif'), tip = $('notifTip'); box.hidden = true; if (!S.token) return;
+    const box = $('notif'), btn = $('bNotif'), tip = $('notifTip'); box.hidden = true; setBell('cek'); if (!S.token) return;
     try {
-      const r = await api('pushInfo', {}); if (!r.success || !r.data.aktif) return; NP.kunci = r.data.kunci;
-      if (isIOS() && !standalone()) { btn.hidden = true; tip.textContent = 'Agar bisa menerima notifikasi di iPhone: ketuk tombol Bagikan di Safari, pilih "Tambah ke Layar Utama", lalu buka halaman ini dari ikon tersebut.'; box.hidden = false; return; }
-      if (!pushDidukung()) return;
-      if (Notification.permission === 'denied') { btn.hidden = true; tip.textContent = 'Notifikasi diblokir di browser ini. Aktifkan lewat pengaturan situs bila ingin menerima pemberitahuan balasan.'; box.hidden = false; return; }
-      if (Notification.permission === 'granted') { const ok = await notifLangganan(false); if (ok) return; }
-      btn.hidden = false; btn.disabled = false; tip.textContent = 'Anda akan diberi tahu saat klinik membalas. Isi pesan tidak ditampilkan di layar kunci.'; box.hidden = false;
-    } catch (e) { /* notifikasi hanya tambahan: abaikan kegagalan */ }
+      const r = await api('pushInfo', {}); if (!r.success || !r.data.aktif) return setBell('no', 'Notifikasi balasan belum tersedia dari klinik. Anda tetap bisa membuka halaman ini untuk melihat balasan.'); NP.kunci = r.data.kunci;
+      if (isIOS() && !standalone()) { btn.hidden = true; tip.textContent = 'Agar bisa menerima notifikasi di iPhone: ketuk tombol Bagikan di Safari, pilih "Tambah ke Layar Utama", lalu buka halaman ini dari ikon tersebut.'; box.hidden = false; setBell('no', tip.textContent); return; }
+      if (!pushDidukung()) return setBell('no', 'Browser ini belum mendukung notifikasi. Coba buka dengan Chrome atau Samsung Internet.');
+      if (Notification.permission === 'denied') { btn.hidden = true; tip.textContent = 'Notifikasi diblokir di browser ini. Aktifkan lewat pengaturan situs bila ingin menerima pemberitahuan balasan.'; box.hidden = false; setBell('no', tip.textContent); return; }
+      if (Notification.permission === 'granted') { const ok = await notifLangganan(false); if (ok) return setBell('on', 'Notifikasi aktif. Anda akan diberi tahu saat klinik membalas.'); }
+      btn.hidden = false; btn.disabled = false; tip.textContent = 'Anda akan diberi tahu saat klinik membalas. Isi pesan tidak ditampilkan di layar kunci.'; box.hidden = false; setBell('off', tip.textContent);
+    } catch (e) { setBell('no', 'Status notifikasi belum bisa diperiksa. Coba muat ulang halaman.'); }
   }
   async function notifLangganan(minta) {
     if (minta) { const p = await Notification.requestPermission(); if (p !== 'granted') return false; }
@@ -237,7 +241,7 @@
   }
   $('bNotif').addEventListener('click', async () => {
     const btn = $('bNotif'), tip = $('notifTip'); btn.disabled = true;
-    try { const ok = await notifLangganan(true); if (ok) { btn.hidden = true; tip.textContent = '✅ Notifikasi aktif. Anda akan diberi tahu saat klinik membalas.'; setTimeout(() => { $('notif').hidden = true; }, 4000); } else { btn.disabled = false; tip.textContent = Notification.permission === 'denied' ? 'Izin ditolak. Aktifkan lewat pengaturan situs bila berubah pikiran.' : 'Notifikasi belum bisa diaktifkan. Coba lagi nanti.'; } }
+    try { const ok = await notifLangganan(true); if (ok) { btn.hidden = true; setBell('on', 'Notifikasi aktif. Anda akan diberi tahu saat klinik membalas.'); tip.textContent = '✅ Notifikasi aktif. Anda akan diberi tahu saat klinik membalas.'; setTimeout(() => { $('notif').hidden = true; }, 4000); } else { btn.disabled = false; tip.textContent = Notification.permission === 'denied' ? 'Izin ditolak. Aktifkan lewat pengaturan situs bila berubah pikiran.' : 'Notifikasi belum bisa diaktifkan. Coba lagi nanti.'; } }
     catch (e) { btn.disabled = false; tip.textContent = 'Perangkat atau browser ini belum mendukung notifikasi.'; }
   });
   // ---------- Mulai ----------
