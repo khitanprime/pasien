@@ -139,6 +139,7 @@
       const r = await api('sertPublik', { k: kode });
       if (!r.success) { j.textContent = 'Sertifikat tidak ditemukan'; j.className = 'sert-no'; m.textContent = r.message || 'Periksa kembali kode QR pada sertifikat.'; return; }
       const d = r.data;
+      if (d.belum) { j.textContent = 'Sertifikat belum aktif'; j.className = 'sert-no'; m.textContent = 'Sertifikat ini aktif setelah klinik mencatat tindakan selesai. Silakan periksa kembali nanti.'; return; }
       if (!d.valid) { j.textContent = 'Sertifikat tidak berlaku'; j.className = 'sert-no'; m.textContent = 'Sertifikat ini sudah tidak berlaku. Hubungi klinik untuk informasi.'; return; }
       j.textContent = '✓ Sertifikat asli'; j.className = 'sert-ok'; m.textContent = 'Sertifikat terdaftar di Khitan Prime.';
       const tg = String(d.tanggal || '').split('-'), BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
