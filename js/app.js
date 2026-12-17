@@ -17,7 +17,7 @@
       return j;
     } catch (e) { if (e && e.code) throw e; throw { code: 'NET', message: 'Koneksi bermasalah.' }; } finally { clearTimeout(tm); }
   }
-  const view = n => { ['login', 'chat', 'selesai', 'verif', 'dok'].forEach(x => { $(x).hidden = n !== x; }); };
+  const view = n => { ['login', 'chat', 'selesai', 'verif', 'dok', 'sert'].forEach(x => { $(x).hidden = n !== x; }); };
   const norm = s => String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
 
   // ---------- Masuk ----------
@@ -131,6 +131,20 @@
       try { await PDFV.show(box, r.data.pdf); } catch (e) { m.textContent = 'Pratinjau tidak dapat ditampilkan di perangkat ini. Silakan unduh dokumennya.'; }
       dl.hidden = false; dl.onclick = () => PDFV.save(r.data.pdf, r.data.nama);
     } catch (e) { m.textContent = (e && e.code === 'CFG') ? e.message : 'Koneksi bermasalah. Coba lagi.'; }
+  }
+  async function sertifikat(kode) { // QR di sertifikat kenang-kenangan: ?s=KODE. Nama anak disingkat, tanpa data orang tua.
+    view('sert'); document.title = 'Sertifikat Khitan Prime'; const j = $('sertJudul'), m = $('sertMsg'), box = $('sertBox'); box.textContent = '';
+    const baris = (k, v) => { const r = document.createElement('div'); r.className = 'sr'; const a = document.createElement('span'); a.textContent = k; const b = document.createElement('b'); b.textContent = v || '-'; r.appendChild(a); r.appendChild(b); box.appendChild(r); };
+    try {
+      const r = await api('sertPublik', { k: kode });
+      if (!r.success) { j.textContent = 'Sertifikat tidak ditemukan'; j.className = 'sert-no'; m.textContent = r.message || 'Periksa kembali kode QR pada sertifikat.'; return; }
+      const d = r.data;
+      if (!d.valid) { j.textContent = 'Sertifikat tidak berlaku'; j.className = 'sert-no'; m.textContent = 'Sertifikat ini sudah tidak berlaku. Hubungi klinik untuk informasi.'; return; }
+      j.textContent = '✓ Sertifikat asli'; j.className = 'sert-ok'; m.textContent = 'Sertifikat terdaftar di Khitan Prime.';
+      const tg = String(d.tanggal || '').split('-'), BLN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      baris('Nomor', d.nomor); baris('Nama anak', d.anak); baris('Tanggal tindakan', tg.length === 3 ? Number(tg[2]) + ' ' + BLN[Number(tg[1]) - 1] + ' ' + tg[0] : d.tanggal);
+      baris('Cabang', d.cabang); baris('Paket', d.paket); baris('Dokter pelaksana', d.dokter); baris('Asisten', d.asisten);
+    } catch (e) { j.textContent = 'Koneksi bermasalah'; m.textContent = (e && e.code === 'CFG') ? e.message : 'Coba lagi beberapa saat.'; }
   }
   async function verifikasi(kode) {
     view('verif'); const m = $('verifMsg'), box = $('verifBox');
@@ -247,6 +261,7 @@
   // ---------- Mulai ----------
   (function init() {
     const hd = /^#\/d\/([A-Za-z0-9-]{6,24})\/?$/.exec(location.hash); if (hd) return dokumen(norm(hd[1]));
+    const us = new URL(location.href).searchParams.get('s'); if (us) { history.replaceState(null, '', location.pathname); return sertifikat(norm(us)); }
     const ur = new URL(location.href).searchParams.get('r'); if (ur) { history.replaceState(null, '', location.pathname); return verifikasi(norm(ur)); }
     const kode = fromUrl(); S.kode = kode; $('kode').value = kode;
     const tok = SS.get('kp_tok');

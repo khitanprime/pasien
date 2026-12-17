@@ -76,3 +76,5 @@ button.dok{background:none;border:0;padding:0;font:inherit;color:#1E40AF;text-de
 .chat header b{font-size:15px}
 @media(max-width:420px){.chat header .gp .lb{display:none}.chat header .gp{width:36px;min-width:36px;padding:0;font-size:16px}}
 .chat header small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.sert-box{text-align:left;margin-top:14px;display:flex;flex-direction:column;gap:0}.sert-box .sr{display:flex;justify-content:space-between;gap:12px;padding:9px 2px;border-top:1px solid #E2E8F0;font-size:14px}.sert-box .sr span{color:#64748B}.sert-box .sr b{text-align:right;color:#0F172A}.sert-ok{color:#15803D}.sert-no{color:#B91C1C}
